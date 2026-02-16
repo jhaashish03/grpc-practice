@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+
+
+option java_multiple_files = true;
+option java_package = "games.practice";
+
+message GuessRequest {
+  int32 guess = 1;
+}
+
+enum Result {
+  CORRECT = 0;
+  TOO_LOW = 1;
+  TOO_HIGH = 2;
+}
+
+message GuessResponse {
+  int32 attempt = 1;
+  Result result = 2;
+}
+
+service GuessNumber {
+  rpc MakeGuess(stream GuessRequest) returns (stream GameResponse);
+}
+message GameResponse{
+  oneof response{
+    ErrorResponse error_response=1;
+    GuessResponse guess_response=2;
+  }
+}
+enum StatusCodes{
+  SUCCESS=0;
+  INVALID_AURGUMENT=1;
+  INTERNAL_ERROR=2;
+}
+message ErrorResponse{
+  StatusCodes statusCode=1;
+  string message=2;
+}

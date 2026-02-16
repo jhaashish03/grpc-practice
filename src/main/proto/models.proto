@@ -1,9 +1,53 @@
-syntax="proto3";
+syntax = "proto3";
 
-option java_multiple_files=true;
-option java_package="models.practice";
+import "google/protobuf/wrappers.proto";
+option java_multiple_files = true;
+option java_package = "models.practice";
 
 message Person{
-  string name=1;
-  int32 age=2;
+  string name = 1;
+  int32 age = 2;
 }
+enum Role{
+  USER = 0;
+  ADMIN = 1;
+  TESTER = 2;
+}
+message Account{
+  repeated Role roles = 1;
+  map<int32, Person> contacts = 2;
+  Credentials credentials = 3;
+}
+message Email{
+  string email = 1;
+  string password = 2;
+}
+message Pin{
+  string user_name = 1;
+  string password = 2;
+}
+
+message Credentials{
+  oneof LoginOptions{
+    Email email = 1;
+    Pin pin = 2;
+  }
+}
+
+message AllPersonResponse{
+  repeated Person persons=1;
+}
+message GetStreamingRequest{
+  int32 amount=1;
+}
+message GetStreamingResponse{
+  int32 splitAmount=1;
+}
+message ClientStreamRequest{
+  int32 amount=1;
+}
+message ClientStreamResponse{
+  int32 total_amount=1;
+}
+
+

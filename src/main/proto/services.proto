@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+import "google/protobuf/wrappers.proto";
+option java_multiple_files = true;
+import "google/protobuf/empty.proto";
+import "models.proto";
+option java_package = "services.practice";
+
+
+service AccountService{
+  rpc GetAllPersons(google.protobuf.Empty) returns (AllPersonResponse);
+  rpc GetServerStreamingResponse(GetStreamingRequest) returns  ( stream GetStreamingResponse);
+  rpc GetClientStreaming(stream ClientStreamRequest) returns (ClientStreamResponse);
+}
